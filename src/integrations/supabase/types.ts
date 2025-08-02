@@ -14,7 +14,83 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      artisan_profiles: {
+        Row: {
+          bio: string | null
+          created_at: string
+          id: string
+          location: string
+          name: string
+          photos: string[] | null
+          service_type: string
+          updated_at: string
+          user_id: string
+          video_url: string | null
+          whatsapp_number: string | null
+        }
+        Insert: {
+          bio?: string | null
+          created_at?: string
+          id?: string
+          location: string
+          name: string
+          photos?: string[] | null
+          service_type: string
+          updated_at?: string
+          user_id: string
+          video_url?: string | null
+          whatsapp_number?: string | null
+        }
+        Update: {
+          bio?: string | null
+          created_at?: string
+          id?: string
+          location?: string
+          name?: string
+          photos?: string[] | null
+          service_type?: string
+          updated_at?: string
+          user_id?: string
+          video_url?: string | null
+          whatsapp_number?: string | null
+        }
+        Relationships: []
+      }
+      reviews: {
+        Row: {
+          artisan_id: string
+          comment: string | null
+          created_at: string
+          customer_name: string
+          id: string
+          rating: number
+        }
+        Insert: {
+          artisan_id: string
+          comment?: string | null
+          created_at?: string
+          customer_name: string
+          id?: string
+          rating: number
+        }
+        Update: {
+          artisan_id?: string
+          comment?: string | null
+          created_at?: string
+          customer_name?: string
+          id?: string
+          rating?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_artisan_id_fkey"
+            columns: ["artisan_id"]
+            isOneToOne: false
+            referencedRelation: "artisan_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
