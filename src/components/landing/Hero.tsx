@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 import heroImage from "@/assets/hero-artisan.jpg";
 
 const Hero = () => {
+  const navigate = useNavigate();
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
       {/* Background Image */}
@@ -33,6 +36,7 @@ const Hero = () => {
           <Button 
             size="lg" 
             className="w-full sm:w-auto font-medium text-lg px-8 py-4 h-auto font-roboto"
+            onClick={() => navigate('/auth')}
           >
             Create Your Free Profile
           </Button>
@@ -40,6 +44,7 @@ const Hero = () => {
             variant="outline" 
             size="lg" 
             className="w-full sm:w-auto font-medium text-lg px-8 py-4 h-auto font-roboto border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+            onClick={() => navigate('/directory')}
           >
             Browse Artisans
           </Button>

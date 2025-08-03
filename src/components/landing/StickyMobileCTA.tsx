@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const StickyMobileCTA = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,6 +25,7 @@ const StickyMobileCTA = () => {
       <Button 
         className="w-full font-medium text-lg py-4 h-auto font-roboto shadow-lg"
         size="lg"
+        onClick={() => navigate('/auth')}
       >
         Create Your Free Profile
       </Button>

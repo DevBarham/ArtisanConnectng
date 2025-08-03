@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const CTA = () => {
+  const navigate = useNavigate();
+
   return (
     <section className="py-16 sm:py-24 bg-primary relative overflow-hidden">
       {/* Background Pattern */}
@@ -23,6 +26,7 @@ const CTA = () => {
             size="lg" 
             variant="secondary"
             className="w-full sm:w-auto font-medium text-lg px-8 py-4 h-auto font-roboto bg-primary-foreground text-primary hover:bg-primary-foreground/90 group"
+            onClick={() => navigate('/auth')}
           >
             Join ArtisanConnect Now
             <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -31,7 +35,10 @@ const CTA = () => {
         
         <p className="font-roboto text-sm text-primary-foreground/70">
           Already have an account?{' '}
-          <button className="underline hover:no-underline font-medium">
+          <button 
+            className="underline hover:no-underline font-medium"
+            onClick={() => navigate('/auth')}
+          >
             Log in
           </button>
         </p>
