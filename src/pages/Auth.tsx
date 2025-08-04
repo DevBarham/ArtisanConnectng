@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useAuth } from '@/hooks/useAuth';
+import { supabase } from '@/integrations/supabase/client';
 import { Eye, EyeOff, ArrowLeft } from 'lucide-react';
 
 const Auth = () => {
@@ -22,9 +23,24 @@ const Auth = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (user) {
-      navigate('/dashboard');
-    }
+    const checkUserAndRedirect = async () => {
+      if (user) {
+        // Check if user has artisan role
+        const { data: roles } = await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', user.id);
+
+        const isArtisan = roles?.some(r => r.role === 'artisan');
+        if (isArtisan) {
+          navigate('/dashboard');
+        } else {
+          navigate('/customer-dashboard');
+        }
+      }
+    };
+
+    checkUserAndRedirect();
   }, [user, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -51,6 +67,14 @@ const Auth = () => {
         if (error) {
           setError(error.message);
         } else {
+          // Create artisan role for new signups
+          const { data: { user: newUser } } = await supabase.auth.getUser();
+          if (newUser) {
+            await supabase.from('user_roles').insert({
+              user_id: newUser.id,
+              role: 'artisan'
+            });
+          }
           setSuccess('Account created! Please check your email to verify your account.');
         }
       } else {
@@ -58,7 +82,17 @@ const Auth = () => {
         if (error) {
           setError(error.message);
         } else {
-          navigate('/dashboard');
+          // Check user role and redirect appropriately
+          const { data: { user: currentUser } } = await supabase.auth.getUser();
+          if (currentUser) {
+            const { data: roles } = await supabase
+              .from('user_roles')
+              .select('role')
+              .eq('user_id', currentUser.id);
+
+            const isArtisan = roles?.some(r => r.role === 'artisan');
+            navigate(isArtisan ? '/dashboard' : '/customer-dashboard');
+          }
         }
       }
     } catch (err) {

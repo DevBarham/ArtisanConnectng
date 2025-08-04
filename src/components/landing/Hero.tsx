@@ -36,7 +36,7 @@ const Hero = () => {
           <Button 
             size="lg" 
             className="w-full sm:w-auto font-medium text-lg px-8 py-4 h-auto font-roboto"
-            onClick={() => navigate('/auth?type=artisan')}
+            onClick={() => navigate('/auth')}
           >
             Sign in as Artisan
           </Button>
@@ -44,7 +44,7 @@ const Hero = () => {
             variant="outline" 
             size="lg" 
             className="w-full sm:w-auto font-medium text-lg px-8 py-4 h-auto font-roboto border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-            onClick={() => navigate('/auth?type=customer')}
+            onClick={() => navigate('/customer-auth')}
           >
             Sign in as Customer
           </Button>

@@ -50,6 +50,21 @@ const Dashboard = () => {
       navigate('/auth');
       return;
     }
+
+    const checkArtisanRole = async () => {
+      const { data: roles } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', user.id);
+
+      const isArtisan = roles?.some(r => r.role === 'artisan');
+      if (!isArtisan) {
+        navigate('/customer-dashboard');
+        return;
+      }
+    };
+
+    checkArtisanRole();
     fetchProfile();
     fetchReviews();
   }, [user, navigate]);
