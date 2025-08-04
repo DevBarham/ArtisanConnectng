@@ -32,18 +32,29 @@ const Hero = () => {
           and get hired through WhatsApp — free, fast, and trusted.
         </p>
         
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
           <Button 
             size="lg" 
             className="w-full sm:w-auto font-medium text-lg px-8 py-4 h-auto font-roboto"
-            onClick={() => navigate('/auth')}
+            onClick={() => navigate('/auth?type=artisan')}
           >
-            Create Your Free Profile
+            Sign in as Artisan
           </Button>
           <Button 
             variant="outline" 
             size="lg" 
             className="w-full sm:w-auto font-medium text-lg px-8 py-4 h-auto font-roboto border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+            onClick={() => navigate('/auth?type=customer')}
+          >
+            Sign in as Customer
+          </Button>
+        </div>
+        
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <Button 
+            variant="secondary"
+            size="lg" 
+            className="w-full sm:w-auto font-medium text-lg px-8 py-4 h-auto font-roboto"
             onClick={() => navigate('/directory')}
           >
             Browse Artisans

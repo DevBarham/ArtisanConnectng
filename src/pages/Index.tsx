@@ -4,6 +4,7 @@ import HowItWorks from "@/components/landing/HowItWorks";
 import Trust from "@/components/landing/Trust";
 import CTA from "@/components/landing/CTA";
 import StickyMobileCTA from "@/components/landing/StickyMobileCTA";
+import Footer from "@/components/landing/Footer";
 
 const Index = () => {
   return (
@@ -14,6 +15,7 @@ const Index = () => {
       <Trust />
       <CTA />
       <StickyMobileCTA />
+      <Footer />
     </div>
   );
 };
