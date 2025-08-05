@@ -21,17 +21,34 @@ const CustomerAuth = () => {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   
-  const { signUp, signIn, user } = useAuth();
+  const { signUp, signIn, user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (user) {
-      navigate('/customer-dashboard');
+    console.log('CustomerAuth.tsx: useEffect triggered', { user: !!user, authLoading, formLoading: loading });
+    
+    if (authLoading) {
+      console.log('CustomerAuth.tsx: Auth still loading, skipping redirect');
+      return;
     }
-  }, [user, navigate]);
+    
+    if (user) {
+      console.log('CustomerAuth.tsx: User authenticated, redirecting to customer dashboard');
+      navigate('/customer-dashboard');
+    } else {
+      console.log('CustomerAuth.tsx: No user, staying on customer auth page');
+    }
+  }, [user, authLoading, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    console.log('CustomerAuth.tsx: Form submitted', { isSignUp, loading });
+    
+    if (loading) {
+      console.log('CustomerAuth.tsx: Already loading, preventing duplicate submission');
+      return;
+    }
+    
     setError('');
     setSuccess('');
     setLoading(true);
@@ -85,7 +102,8 @@ const CustomerAuth = () => {
         if (signInError) {
           setError(signInError.message);
         } else {
-          navigate('/customer-dashboard');
+          console.log('CustomerAuth.tsx: Customer signin successful');
+          // The redirect will be handled by the useEffect hook
         }
       }
     } catch (err) {

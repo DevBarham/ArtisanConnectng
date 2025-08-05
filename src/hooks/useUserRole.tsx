@@ -10,8 +10,11 @@ export const useUserRole = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    console.log('useUserRole: useEffect triggered', { user: !!user });
+    
     const fetchUserRole = async () => {
       if (!user) {
+        console.log('useUserRole: No user, setting role to null');
         setRole(null);
         setLoading(false);
         return;
@@ -25,8 +28,10 @@ export const useUserRole = () => {
           .single();
 
         if (!error && data) {
+          console.log('useUserRole: Role fetched successfully', data.role);
           setRole(data.role as UserRole);
         } else {
+          console.log('useUserRole: No role found or error', { error });
           setRole(null);
         }
       } catch (err) {

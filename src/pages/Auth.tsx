@@ -19,32 +19,57 @@ const Auth = () => {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   
-  const { signUp, signIn, user } = useAuth();
+  const { signUp, signIn, user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
+    console.log('Auth.tsx: useEffect triggered', { user: !!user, authLoading, formLoading: loading });
+    
+    if (authLoading) {
+      console.log('Auth.tsx: Auth still loading, skipping redirect');
+      return;
+    }
+
     const checkUserAndRedirect = async () => {
       if (user) {
-        // Check if user has artisan role
-        const { data: roles } = await supabase
-          .from('user_roles')
-          .select('role')
-          .eq('user_id', user.id);
+        console.log('Auth.tsx: User authenticated, checking role');
+        
+        try {
+          const { data: roles } = await supabase
+            .from('user_roles')
+            .select('role')
+            .eq('user_id', user.id);
 
-        const isArtisan = roles?.some(r => r.role === 'artisan');
-        if (isArtisan) {
-          navigate('/dashboard');
-        } else {
-          navigate('/customer-dashboard');
+          console.log('Auth.tsx: User roles fetched', roles);
+          const isArtisan = roles?.some(r => r.role === 'artisan');
+          
+          if (isArtisan) {
+            console.log('Auth.tsx: Redirecting to artisan dashboard');
+            navigate('/dashboard');
+          } else {
+            console.log('Auth.tsx: Redirecting to customer dashboard');
+            navigate('/customer-dashboard');
+          }
+        } catch (error) {
+          console.error('Auth.tsx: Error fetching user roles:', error);
         }
+      } else {
+        console.log('Auth.tsx: No user, staying on auth page');
       }
     };
 
     checkUserAndRedirect();
-  }, [user, navigate]);
+  }, [user, authLoading, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    console.log('Auth.tsx: Form submitted', { isSignUp, loading });
+    
+    if (loading) {
+      console.log('Auth.tsx: Already loading, preventing duplicate submission');
+      return;
+    }
+    
     setError('');
     setSuccess('');
     setLoading(true);
@@ -67,6 +92,7 @@ const Auth = () => {
         if (error) {
           setError(error.message);
         } else {
+          console.log('Auth.tsx: Signup successful, creating artisan role');
           // Create artisan role for new signups
           const { data: { user: newUser } } = await supabase.auth.getUser();
           if (newUser) {
@@ -74,6 +100,7 @@ const Auth = () => {
               user_id: newUser.id,
               role: 'artisan'
             });
+            console.log('Auth.tsx: Artisan role created');
           }
           setSuccess('Account created! Please check your email to verify your account.');
         }
@@ -82,17 +109,8 @@ const Auth = () => {
         if (error) {
           setError(error.message);
         } else {
-          // Check user role and redirect appropriately
-          const { data: { user: currentUser } } = await supabase.auth.getUser();
-          if (currentUser) {
-            const { data: roles } = await supabase
-              .from('user_roles')
-              .select('role')
-              .eq('user_id', currentUser.id);
-
-            const isArtisan = roles?.some(r => r.role === 'artisan');
-            navigate(isArtisan ? '/dashboard' : '/customer-dashboard');
-          }
+          console.log('Auth.tsx: Signin successful');
+          // The redirect will be handled by the useEffect hook
         }
       }
     } catch (err) {
