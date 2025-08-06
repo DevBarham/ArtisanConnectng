@@ -14,15 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      artisan_analytics: {
+        Row: {
+          artisan_id: string
+          contact_clicks: number | null
+          created_at: string
+          date: string | null
+          id: string
+          profile_views: number | null
+          updated_at: string
+        }
+        Insert: {
+          artisan_id: string
+          contact_clicks?: number | null
+          created_at?: string
+          date?: string | null
+          id?: string
+          profile_views?: number | null
+          updated_at?: string
+        }
+        Update: {
+          artisan_id?: string
+          contact_clicks?: number | null
+          created_at?: string
+          date?: string | null
+          id?: string
+          profile_views?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       artisan_profiles: {
         Row: {
           bio: string | null
           created_at: string
           id: string
+          is_available: boolean | null
           location: string
           name: string
           photos: string[] | null
+          portfolio: Json | null
+          pricing_info: Json | null
+          rating_average: number | null
+          service_description: string | null
           service_type: string
+          total_reviews: number | null
           updated_at: string
           user_id: string
           video_url: string | null
@@ -32,10 +68,16 @@ export type Database = {
           bio?: string | null
           created_at?: string
           id?: string
+          is_available?: boolean | null
           location: string
           name: string
           photos?: string[] | null
+          portfolio?: Json | null
+          pricing_info?: Json | null
+          rating_average?: number | null
+          service_description?: string | null
           service_type: string
+          total_reviews?: number | null
           updated_at?: string
           user_id: string
           video_url?: string | null
@@ -45,10 +87,16 @@ export type Database = {
           bio?: string | null
           created_at?: string
           id?: string
+          is_available?: boolean | null
           location?: string
           name?: string
           photos?: string[] | null
+          portfolio?: Json | null
+          pricing_info?: Json | null
+          rating_average?: number | null
+          service_description?: string | null
           service_type?: string
+          total_reviews?: number | null
           updated_at?: string
           user_id?: string
           video_url?: string | null
@@ -56,28 +104,94 @@ export type Database = {
         }
         Relationships: []
       }
+      bookings: {
+        Row: {
+          artisan_id: string
+          created_at: string
+          customer_id: string
+          description: string | null
+          id: string
+          preferred_date: string | null
+          preferred_time: string | null
+          service_type: string
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          artisan_id: string
+          created_at?: string
+          customer_id: string
+          description?: string | null
+          id?: string
+          preferred_date?: string | null
+          preferred_time?: string | null
+          service_type: string
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          artisan_id?: string
+          created_at?: string
+          customer_id?: string
+          description?: string | null
+          id?: string
+          preferred_date?: string | null
+          preferred_time?: string | null
+          service_type?: string
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      customer_favorites: {
+        Row: {
+          artisan_id: string
+          created_at: string
+          customer_id: string
+          id: string
+        }
+        Insert: {
+          artisan_id: string
+          created_at?: string
+          customer_id: string
+          id?: string
+        }
+        Update: {
+          artisan_id?: string
+          created_at?: string
+          customer_id?: string
+          id?: string
+        }
+        Relationships: []
+      }
       customer_profiles: {
         Row: {
+          avatar_url: string | null
           created_at: string
           full_name: string
           id: string
           phone_number: string | null
+          preferences: Json | null
           updated_at: string
           user_id: string
         }
         Insert: {
+          avatar_url?: string | null
           created_at?: string
           full_name: string
           id?: string
           phone_number?: string | null
+          preferences?: Json | null
           updated_at?: string
           user_id: string
         }
         Update: {
+          avatar_url?: string | null
           created_at?: string
           full_name?: string
           id?: string
           phone_number?: string | null
+          preferences?: Json | null
           updated_at?: string
           user_id?: string
         }
