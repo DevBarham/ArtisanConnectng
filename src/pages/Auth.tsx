@@ -44,24 +44,22 @@ const Auth = () => {
           console.log('Auth.tsx: User roles fetched', roles);
           
           if (!roles || roles.length === 0) {
-            // No role assigned, redirect to role selection
-            navigate('/role-selection');
+            // No role assigned, redirect to profile setup for artisans
+            navigate('/profile-setup');
             return;
           }
           
           const isArtisan = roles?.some(r => r.role === 'artisan');
-          const isCustomer = roles?.some(r => r.role === 'customer');
           
           if (isArtisan) {
             navigate('/dashboard');
-          } else if (isCustomer) {
-            navigate('/customer-dashboard');
           } else {
-            navigate('/role-selection');
+            // New user, set them up as artisan
+            navigate('/profile-setup');
           }
         } catch (error) {
           console.error('Auth.tsx: Error fetching user roles:', error);
-          navigate('/role-selection');
+          navigate('/profile-setup');
         }
       }
     };
@@ -140,8 +138,8 @@ const Auth = () => {
             </CardTitle>
             <CardDescription>
               {isSignUp 
-                ? 'Create your artisan profile and start getting hired' 
-                : 'Sign in to manage your profile and connect with customers'
+                ? 'Create your artisan account and start getting hired' 
+                : 'Sign in to manage your artisan profile and bookings'
               }
             </CardDescription>
           </CardHeader>

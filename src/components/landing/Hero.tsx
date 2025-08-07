@@ -38,24 +38,13 @@ const Hero = () => {
             className="w-full sm:w-auto font-medium text-lg px-8 py-4 h-auto font-roboto"
             onClick={() => navigate('/auth')}
           >
-            Sign in as Artisan
+            Join as Artisan
           </Button>
-          <Button 
-            variant="outline" 
-            size="lg" 
-            className="w-full sm:w-auto font-medium text-lg px-8 py-4 h-auto font-roboto border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-            onClick={() => navigate('/customer-auth')}
-          >
-            Sign in as Customer
-          </Button>
-        </div>
-        
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Button 
             variant="secondary"
             size="lg" 
             className="w-full sm:w-auto font-medium text-lg px-8 py-4 h-auto font-roboto"
-            onClick={() => navigate('/directory')}
+            onClick={() => navigate('/customer-dashboard')}
           >
             Browse Artisans
           </Button>

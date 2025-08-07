@@ -43,9 +43,9 @@ export const FavoriteButton = ({ artisanId, className }: FavoriteButtonProps) =>
   const toggleFavorite = async () => {
     if (!user) {
       toast({
-        title: "Authentication required",
-        description: "Please sign in to save favorites.",
-        variant: "destructive",
+        title: "Join as Customer",
+        description: "Sign up to save your favorite artisans for easy access.",
+        variant: "default",
       });
       return;
     }

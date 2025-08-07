@@ -171,6 +171,23 @@ const ProfileSetup = () => {
         video_url: videoUrl
       };
 
+      // Ensure user has artisan role
+      const { data: existingRole } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', user?.id)
+        .eq('role', 'artisan')
+        .single();
+
+      if (!existingRole) {
+        await supabase
+          .from('user_roles')
+          .insert({
+            user_id: user?.id,
+            role: 'artisan'
+          });
+      }
+
       if (existingProfile) {
         const { error } = await supabase
           .from('artisan_profiles')

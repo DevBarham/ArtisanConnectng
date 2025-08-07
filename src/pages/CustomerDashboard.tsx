@@ -11,7 +11,7 @@ import { ReviewModal } from '@/components/ReviewModal';
 import { BookingModal } from '@/components/BookingModal';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { useAuth } from '@/hooks/useAuth';
-import { useUserRole } from '@/hooks/useUserRole';
+
 import { supabase } from '@/integrations/supabase/client';
 import { Search, MapPin, Phone, Star, Filter, SlidersHorizontal, Heart, Calendar } from 'lucide-react';
 
@@ -32,8 +32,7 @@ interface ArtisanProfile {
 }
 
 const CustomerDashboard = () => {
-  const { user, signOut, isAuthReady } = useAuth();
-  const { role, loading: roleLoading } = useUserRole();
+  const { user } = useAuth();
   const navigate = useNavigate();
   
   const [artisans, setArtisans] = useState<ArtisanProfile[]>([]);
@@ -44,47 +43,19 @@ const CustomerDashboard = () => {
   const [availabilityFilter, setAvailabilityFilter] = useState('all');
   const [sortBy, setSortBy] = useState('rating');
   const [loading, setLoading] = useState(true);
-  const [customerProfile, setCustomerProfile] = useState<any>(null);
   const [showFavorites, setShowFavorites] = useState(false);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [refreshKey, setRefreshKey] = useState(0);
 
-  // Redirect if not authenticated or not a customer
+  // Fetch data on component mount
   useEffect(() => {
-    if (!isAuthReady) return;
-
-    if (!user) {
-      navigate('/customer-auth');
-      return;
-    }
-
-    if (!roleLoading && role !== 'customer') {
-      navigate('/role-selection');
-      return;
-    }
-  }, [user, role, isAuthReady, roleLoading, navigate]);
-
-  useEffect(() => {
-    if (user && role === 'customer') {
-      fetchData();
-    }
-  }, [user, role, refreshKey]);
+    fetchData();
+  }, [refreshKey]);
 
   const fetchData = async () => {
-    if (!user) return;
-
     setLoading(true);
     try {
-      // Fetch customer profile
-      const { data: profile } = await supabase
-        .from('customer_profiles')
-        .select('*')
-        .eq('user_id', user.id)
-        .single();
-      
-      setCustomerProfile(profile);
-
-      // Fetch artisans with new fields
+      // Fetch artisans - available for all users
       const { data: artisanData, error } = await supabase
         .from('artisan_profiles')
         .select('*')
@@ -94,14 +65,16 @@ const CustomerDashboard = () => {
         setArtisans(artisanData);
       }
 
-      // Fetch favorites
-      const { data: favData } = await supabase
-        .from('customer_favorites')
-        .select('artisan_id')
-        .eq('customer_id', user.id);
+      // Only fetch favorites if user is logged in
+      if (user) {
+        const { data: favData } = await supabase
+          .from('customer_favorites')
+          .select('artisan_id')
+          .eq('customer_id', user.id);
 
-      if (favData) {
-        setFavorites(favData.map(f => f.artisan_id));
+        if (favData) {
+          setFavorites(favData.map(f => f.artisan_id));
+        }
       }
     } catch (error) {
       console.error('Error fetching data:', error);
@@ -201,9 +174,7 @@ const CustomerDashboard = () => {
     navigate(`/artisan/${artisanId}`);
   };
 
-  if (!isAuthReady || roleLoading) {
-    return <LoadingScreen message="Loading dashboard..." />;
-  }
+  // No auth check needed - customers can browse without login
 
   if (loading) {
     return (
@@ -252,21 +223,24 @@ const CustomerDashboard = () => {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
               <h1 className="text-2xl font-bold text-primary">ArtisanConnect</h1>
-              <Badge variant="secondary" className="ml-3">Customer</Badge>
+              <Badge variant="secondary" className="ml-3">Browse Artisans</Badge>
             </div>
             <div className="flex items-center gap-4">
               <span className="text-sm text-muted-foreground hidden md:block">
-                Welcome, {customerProfile?.full_name || 'Customer'}
+                Discover skilled Nigerian artisans
               </span>
               <Button 
                 variant="outline" 
-                onClick={() => navigate('/directory')}
+                onClick={() => navigate('/')}
                 size="sm"
               >
-                Browse All
+                Home
               </Button>
-              <Button variant="outline" onClick={signOut} size="sm">
-                Sign Out
+              <Button 
+                onClick={() => navigate('/auth')}
+                size="sm"
+              >
+                Join as Artisan
               </Button>
             </div>
           </div>

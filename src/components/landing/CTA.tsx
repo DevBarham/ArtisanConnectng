@@ -18,7 +18,7 @@ const CTA = () => {
           Ready to be seen and hired?
         </h2>
         <p className="font-roboto text-lg sm:text-xl text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
-          Join thousands of artisans who are already building their business with ArtisanConnect.
+          Join thousands of artisans who are already building their business with ArtisanConnect. Customers can browse and contact artisans directly.
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
