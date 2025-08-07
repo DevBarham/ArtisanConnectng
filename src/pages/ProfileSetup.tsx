@@ -109,6 +109,25 @@ const ProfileSetup = () => {
     return data;
   };
 
+  const validateNigerianPhone = (phone: string): boolean => {
+    if (!phone) return true; // Allow empty since it's optional
+    
+    // Remove all non-digit characters
+    const cleaned = phone.replace(/[^0-9]/g, '');
+    
+    // Check for valid Nigerian phone formats
+    // 1. 11 digits starting with 0 (080xxxxxxxx)
+    // 2. 13 digits starting with 234 (2348xxxxxxxxx)
+    if (cleaned.length === 11 && cleaned.startsWith('0')) {
+      return true;
+    }
+    if (cleaned.length === 13 && cleaned.startsWith('234')) {
+      return true;
+    }
+    
+    return false;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -116,6 +135,12 @@ const ProfileSetup = () => {
 
     if (!formData.name || !formData.service_type || !formData.location) {
       setError('Please fill in all required fields');
+      setLoading(false);
+      return;
+    }
+
+    if (formData.whatsapp_number && !validateNigerianPhone(formData.whatsapp_number)) {
+      setError('Please enter a valid Nigerian phone number (e.g., +2348012345678 or 08012345678)');
       setLoading(false);
       return;
     }
@@ -208,8 +233,11 @@ const ProfileSetup = () => {
                     id="whatsapp"
                     value={formData.whatsapp_number}
                     onChange={(e) => setFormData({...formData, whatsapp_number: e.target.value})}
-                    placeholder="e.g. +2348012345678"
+                    placeholder="e.g. +2348012345678 or 08012345678"
                   />
+                  <p className="text-xs text-muted-foreground">
+                    Enter Nigerian number starting with +234 or 0 (10-11 digits)
+                  </p>
                 </div>
               </div>
 

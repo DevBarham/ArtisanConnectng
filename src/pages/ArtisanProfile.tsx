@@ -96,12 +96,29 @@ const ArtisanProfile = () => {
     }
   };
 
+  const formatWhatsAppNumber = (phone: string): string => {
+    if (!phone) return '';
+    
+    // Remove all non-digit characters
+    const cleaned = phone.replace(/[^0-9]/g, '');
+    
+    // Convert Nigerian formats to international format
+    if (cleaned.startsWith('0') && cleaned.length === 11) {
+      return '234' + cleaned.substring(1); // Remove 0, add 234
+    }
+    if (cleaned.startsWith('234') && cleaned.length === 13) {
+      return cleaned; // Already in international format
+    }
+    
+    return cleaned; // Return as-is if format is unknown
+  };
+
   const contactViaWhatsApp = () => {
-    if (!profile) return;
+    if (!profile?.whatsapp_number) return;
     
     const message = `Hi ${profile.name}, I found your profile on ArtisanConnect and I'm interested in your ${profile.service_type} services.`;
-    const phoneNumber = profile.whatsapp_number || '';
-    const whatsappUrl = `https://wa.me/${phoneNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
+    const formattedNumber = formatWhatsAppNumber(profile.whatsapp_number);
+    const whatsappUrl = `https://wa.me/${formattedNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 
@@ -365,10 +382,24 @@ const ArtisanProfile = () => {
               </CardHeader>
               <CardContent className="space-y-4">
                 {profile.whatsapp_number ? (
-                  <Button onClick={contactViaWhatsApp} className="w-full" size="lg">
-                    <MessageCircle className="h-5 w-5 mr-2" />
-                    Hire Me on WhatsApp
-                  </Button>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between p-3 bg-secondary/50 rounded-lg">
+                      <span className="text-sm text-muted-foreground">WhatsApp</span>
+                      <a 
+                        href={`https://wa.me/${formatWhatsAppNumber(profile.whatsapp_number)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-primary hover:underline"
+                        aria-label={`Contact ${profile.name} on WhatsApp at ${profile.whatsapp_number}`}
+                      >
+                        {profile.whatsapp_number}
+                      </a>
+                    </div>
+                    <Button onClick={contactViaWhatsApp} className="w-full" size="lg">
+                      <MessageCircle className="h-5 w-5 mr-2" />
+                      Start WhatsApp Chat
+                    </Button>
+                  </div>
                 ) : (
                   <p className="text-muted-foreground text-center py-4">
                     Contact information not available
