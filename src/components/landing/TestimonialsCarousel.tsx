@@ -21,7 +21,7 @@ const testimonials: Testimonial[] = [
     location: "Lagos",
     rating: 5,
     content: "Found an amazing electrician through ArtisanConnect! He fixed my electrical issues quickly and professionally. The platform made it so easy to connect and communicate.",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
+    avatar: "https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?w=100&h=100&fit=crop&crop=face"
   },
   {
     id: 2,
@@ -30,7 +30,7 @@ const testimonials: Testimonial[] = [
     location: "Abuja",
     rating: 5,
     content: "As a business owner, I needed reliable contractors for our office renovation. ArtisanConnect connected me with skilled carpenters and painters. Excellent work quality!",
-    avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face"
+    avatar: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&h=100&fit=crop&crop=face"
   },
   {
     id: 3,
@@ -39,7 +39,7 @@ const testimonials: Testimonial[] = [
     location: "Port Harcourt",
     rating: 5,
     content: "I manage multiple properties and ArtisanConnect has been a game-changer. I can quickly find plumbers, electricians, and other artisans whenever needed. Highly recommended!",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face"
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face"
   },
   {
     id: 4,
@@ -48,7 +48,7 @@ const testimonials: Testimonial[] = [
     location: "Enugu",
     rating: 5,
     content: "The artisan I hired for my kitchen renovation was incredibly skilled and professional. The booking system made everything seamless. Will definitely use again!",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
+    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face"
   }
 ];
 
